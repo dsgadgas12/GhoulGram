@@ -1,9 +1,9 @@
-#define MyAppShortName "MawGram"
-#define MyAppName "MawGram"
-#define MyAppPublisher "MawGram"
-#define MyAppURL "https://github.com/mawwki/MawGram"
-#define MyAppExeName "Telegram.exe"
-#define MyAppId "7D324782-E0D8-4A3C-BCF8-ECABD916542F"
+#define MyAppShortName "GhoulGram"
+#define MyAppName "GhoulGram"
+#define MyAppPublisher "GhoulGram"
+#define MyAppURL "https://github.com/dsgadgas12/GhoulGram"
+#define MyAppExeName "GhoulGram.exe"
+#define MyAppId "A6E4D1B8-7C2F-4A93-9D65-2F8C0B7E31A4"
 #define CurrentYear GetDateTimeString('yyyy','','')
 
 [Setup]
@@ -22,7 +22,7 @@ DefaultDirName={userappdata}\{#MyAppName}
 DefaultGroupName={#MyAppName}
 AllowNoIcons=yes
 OutputDir={#ReleasePath}
-SetupIconFile={#SourcePath}..\Resources\art\icon256.ico
+SetupIconFile={#SourcePath}..\Resources\art\ghoulgram.ico
 UninstallDisplayName={#MyAppName}
 UninstallDisplayIcon={app}\Telegram.exe
 Compression=lzma
