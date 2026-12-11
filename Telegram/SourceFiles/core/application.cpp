@@ -1614,7 +1614,7 @@ bool Application::openInternalUrl(const QString &url, QVariant context) {
 }
 
 QString Application::changelogLink() const {
-	return u"https://github.com/metawka/MawGram/releases"_q;
+	return u"https://github.com/dsgadgas12/GhoulGram/releases"_q;
 }
 
 bool Application::openCustomUrl(
@@ -2457,8 +2457,8 @@ void Application::RegisterUrlScheme() {
 		.arguments = arguments,
 		.protocol = u"tg"_q,
 		.protocolName = u"Telegram Link"_q,
-		.shortAppName = u"mawgram"_q,
-		.longAppName = u"MawGram"_q,
+		.shortAppName = u"ghoulgram"_q,
+		.longAppName = u"GhoulGram"_q,
 		.displayAppName = AppName.utf16(),
 		.displayAppDescription = AppName.utf16(),
 	});
@@ -2468,8 +2468,8 @@ void Application::RegisterUrlScheme() {
 		.arguments = arguments,
 		.protocol = u"tonsite"_q,
 		.protocolName = u"TonSite Link"_q,
-		.shortAppName = u"mawgram"_q,
-		.longAppName = u"MawGram"_q,
+		.shortAppName = u"ghoulgram"_q,
+		.longAppName = u"GhoulGram"_q,
 		.displayAppName = AppName.utf16(),
 		.displayAppDescription = AppName.utf16(),
 	});
@@ -2479,8 +2479,8 @@ void Application::RegisterUrlScheme() {
 		.arguments = arguments,
 		.protocol = u"ton"_q,
 		.protocolName = u"Ton Link"_q,
-		.shortAppName = u"mawgram"_q,
-		.longAppName = u"MawGram"_q,
+		.shortAppName = u"ghoulgram"_q,
+		.longAppName = u"GhoulGram"_q,
 		.displayAppName = AppName.utf16(),
 		.displayAppDescription = AppName.utf16(),
 	});
