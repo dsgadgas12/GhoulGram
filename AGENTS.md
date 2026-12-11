@@ -79,6 +79,16 @@
 
 ---
 
+## 6. GhoulGram v0.1 branding and release notes
+
+- Canonical working branch: `ghoulgram-dev`; do not merge to `main` until a local Windows build and smoke test pass.
+- Product executable: `GhoulGram.exe`; Windows installer identity is separate from MawGram (unique Inno `AppId`, app GUID and Start Menu paths). Keep this separation so both clients can be installed side-by-side.
+- Brand assets: `Telegram/Resources/art/ghoulgram.svg` and `Telegram/Resources/art/ghoulgram.ico`. The SVG is registered in `Telegram/Resources/qrc/telegram/telegram.qrc`; default app icon and login QR use it.
+- The default GhoulGram accent is Ghoul Crimson (`#B8475A`). Preserve the existing Material 3 Expressive palette and animation infrastructure while adding GhoulGram-specific styling.
+- The built-in plugin store UI is branded as GhoulGram, but its current catalogue source is still `@exDesktopPlugins`. Do not claim it is an independent GhoulGram catalogue until a new source and submission flow exist.
+- Plugin avatar specs accept both legacy `mawgram_hue:` / `mawgram_color:` prefixes and GhoulGram `ghoulgram_hue:` / `ghoulgram_color:` prefixes. Keep the legacy aliases for existing plugins.
+- The branch contains code changes that have not yet been compiled on Windows. Never describe the branch as build-verified until a clean local build succeeds.
+
 ## 5. Система обновлений и релизы
 
 - Реализация: `Telegram/SourceFiles/extera/extera_update.cpp` + UI в `Telegram/SourceFiles/extera/exd_update_box.cpp`.
