@@ -3060,8 +3060,8 @@ elseif (LINUX)
             "${CMAKE_CURRENT_SOURCE_DIR}/SourceFiles/extera/tgws"
             "$<TARGET_FILE_DIR:Telegram>/python/tgws"
         COMMAND ${CMAKE_COMMAND} -E copy_if_different
-            "${CMAKE_CURRENT_SOURCE_DIR}/Resources/art/logo_256.png"
-            "$<TARGET_FILE_DIR:Telegram>/GhoulGram.png"
+            "${CMAKE_CURRENT_SOURCE_DIR}/Resources/art/ghoulgram.svg"
+            "$<TARGET_FILE_DIR:Telegram>/GhoulGram.svg"
     )
 endif()
 
