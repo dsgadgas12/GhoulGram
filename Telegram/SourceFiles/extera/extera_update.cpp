@@ -177,7 +177,7 @@ void ConsumePendingUpdateMarkers() {
 				Extera::Config::Instance().setString(u"maw_installed_tag"_q, tag);
 				Extera::Config::Instance().saveNow();
 			} else if (!tag.isEmpty()) {
-				Fail(u"Установщик не обновил MawGram до %1. Попробуйте установить обновление ещё раз."_q.arg(tag));
+				Fail(u"Установщик не обновил GhoulGram до %1. Попробуйте установить обновление ещё раз."_q.arg(tag));
 			}
 		}
 		QFile::remove(pendingSetupPath);
@@ -274,7 +274,7 @@ bool LaunchPortableUpdater(
 		"mkdir -p \"$EXTRACT_DIR\"\n"
 		"tar -xzf \"$TAR_PATH\" -C \"$EXTRACT_DIR\"\n"
 		"SRC=\"$EXTRACT_DIR\"\n"
-		"if [ -d \"$EXTRACT_DIR/MawGram\" ]; then SRC=\"$EXTRACT_DIR/MawGram\"; fi\n"
+		"if [ -d \"$EXTRACT_DIR/GhoulGram\" ]; then SRC=\"$EXTRACT_DIR/GhoulGram\"; fi\n"
 		"for item in \"$SRC\"/*; do\n"
 		"  base=$(basename \"$item\")\n"
 		"  case \"$base\" in\n"
@@ -372,7 +372,7 @@ bool LaunchPortableUpdater(
 		"try { Wait-Process -Id $AppPid -Timeout 60 -ErrorAction SilentlyContinue } catch {}\r\n"
 		"if (Get-Process -Id $AppPid -ErrorAction SilentlyContinue) {\r\n"
 		"    Write-Log 'Application process did not exit in time; aborting update.'\r\n"
-		"    Write-FailedMarker 'MawGram did not close in time, files were not touched.'\r\n"
+		"    Write-FailedMarker 'GhoulGram did not close in time, files were not touched.'\r\n"
 		"    exit 1\r\n"
 		"}\r\n"
 		"Start-Sleep -Milliseconds 450\r\n"
@@ -448,7 +448,7 @@ bool LaunchPortableUpdater(
 		"        }\r\n"
 		"        $FilesToCopy += [PSCustomObject]@{ Src = $item.FullName; Dst = $dest; Rel = $rel; Name = $item.Name; Hash = (Get-Sha256 $item.FullName) }\r\n"
 		"        if ($item.Name -ieq $ExeName) { $FoundExe = $dest }\r\n"
-		"        elseif (-not $FoundExe -and ($item.Name -ieq 'MawGram.exe' -or $item.Name -ieq 'Telegram.exe')) { $FoundExe = $dest }\r\n"
+		"        elseif (-not $FoundExe -and ($item.Name -ieq 'GhoulGram.exe' -or $item.Name -ieq 'Telegram.exe')) { $FoundExe = $dest }\r\n"
 		"    }\r\n"
 		"    if ($FilesToCopy.Count -eq 0 -or -not $FoundExe) {\r\n"
 		"        throw 'Update archive does not contain a valid application executable.'\r\n"
@@ -636,7 +636,7 @@ void Download(bool install) {
 	}
 
 	const auto folder = QDir::tempPath()
-		+ u"/MawGram/update/"_q
+		+ u"/GhoulGram/update/"_q
 		+ QUuid::createUuid().toString(QUuid::WithoutBraces);
 	if (!QDir().mkpath(folder)) {
 		Fail(u"Не удалось создать временную папку для обновления."_q);
@@ -657,7 +657,7 @@ void Download(bool install) {
 	auto totalWritten = std::make_shared<qint64>(0);
 
 	auto request = QNetworkRequest(QUrl(state.assetUrl));
-	request.setRawHeader("User-Agent", "MawGram");
+	request.setRawHeader("User-Agent", "GhoulGram");
 	request.setTransferTimeout(kNetworkTimeoutMs);
 	request.setAttribute(
 		QNetworkRequest::RedirectPolicyAttribute,
@@ -796,7 +796,7 @@ void Apply(const QJsonObject &object, Fn<void(CheckResult)> done) {
 	state.prerelease = object.value(u"prerelease"_q).toBool();
 	const auto page = object.value(u"html_url"_q).toString();
 	state.url = page.startsWith(
-		u"https://github.com/mawwki/MawGram/"_q)
+		u"https://github.com/dsgadgas12/GhoulGram/"_q)
 		? page
 		: QString();
 
@@ -809,7 +809,7 @@ void Apply(const QJsonObject &object, Fn<void(CheckResult)> done) {
 		const auto digest = info.value(u"digest"_q).toString();
 		if (name.contains('/') || name.contains('\\') || name.contains(u".."_q)
 			|| !url.startsWith(
-				u"https://github.com/mawwki/MawGram/releases/download/"_q)) {
+				u"https://github.com/dsgadgas12/GhoulGram/releases/download/"_q)) {
 			continue;
 		}
 		const auto sha = digest.startsWith(u"sha256:"_q)
@@ -820,7 +820,7 @@ void Apply(const QJsonObject &object, Fn<void(CheckResult)> done) {
 		}
 #ifdef Q_OS_LINUX
 		if (portableUrl.isEmpty()
-			&& name.startsWith(u"MawGram-linux-x64"_q, Qt::CaseInsensitive)
+			&& name.startsWith(u"GhoulGram-linux-x64"_q, Qt::CaseInsensitive)
 			&& name.endsWith(u".tar.gz"_q, Qt::CaseInsensitive)) {
 			portableName = name;
 			portableUrl = url;
@@ -828,7 +828,7 @@ void Apply(const QJsonObject &object, Fn<void(CheckResult)> done) {
 		}
 #else
 		if (setupUrl.isEmpty()
-			&& name.startsWith(u"MawGram-setup-x64"_q, Qt::CaseInsensitive)
+			&& name.startsWith(u"GhoulGram-setup-x64"_q, Qt::CaseInsensitive)
 			&& name.endsWith(u".exe"_q, Qt::CaseInsensitive)) {
 			setupName = name;
 			setupUrl = url;
@@ -836,7 +836,7 @@ void Apply(const QJsonObject &object, Fn<void(CheckResult)> done) {
 		} else if (portableUrl.isEmpty()
 			&& name.endsWith(u".zip"_q, Qt::CaseInsensitive)
 			&& (name.contains(u"portable"_q, Qt::CaseInsensitive)
-				|| name.startsWith(u"MawGram"_q, Qt::CaseInsensitive))) {
+				|| name.startsWith(u"GhoulGram"_q, Qt::CaseInsensitive))) {
 			portableName = name;
 			portableUrl = url;
 			portableDigest = sha;
@@ -907,10 +907,10 @@ void Check(Fn<void(CheckResult)> done = nullptr) {
 	}
 	const auto beta = Extera::Bool(u"exd_update_beta"_q);
 	auto request = QNetworkRequest(QUrl(beta
-		? u"https://api.github.com/repos/mawwki/MawGram/releases?per_page=10"_q
-		: u"https://api.github.com/repos/mawwki/MawGram/releases/latest"_q));
+		? u"https://api.github.com/repos/dsgadgas12/GhoulGram/releases?per_page=10"_q
+		: u"https://api.github.com/repos/dsgadgas12/GhoulGram/releases/latest"_q));
 	request.setRawHeader("Accept", "application/vnd.github+json");
-	request.setRawHeader("User-Agent", "MawGram");
+	request.setRawHeader("User-Agent", "GhoulGram");
 	request.setTransferTimeout(30000);
 	const auto reply = state.manager->get(request);
 	QObject::connect(reply, &QNetworkReply::finished, [=] {
@@ -1022,7 +1022,7 @@ QString StageText(Stage stage) {
 	case Stage::Downloading: return u"Загрузка обновления…"_q;
 	case Stage::Verifying: return u"Проверка SHA-256…"_q;
 	case Stage::Preparing: return u"Подготовка к установке…"_q;
-	case Stage::Closing: return u"Закрытие MawGram для установки…"_q;
+	case Stage::Closing: return u"Закрытие GhoulGram для установки…"_q;
 	case Stage::Failed: return u"Ошибка обновления"_q;
 	}
 	return QString();
@@ -1035,13 +1035,13 @@ void Skip() {
 }
 
 void OpenAllReleases() {
-	UrlClickHandler::Open(u"https://github.com/mawwki/MawGram/releases"_q);
+	UrlClickHandler::Open(u"https://github.com/dsgadgas12/GhoulGram/releases"_q);
 }
 
 void OpenRelease() {
 	const auto &url = Instance().url;
 	UrlClickHandler::Open(url.isEmpty()
-		? u"https://github.com/mawwki/MawGram/releases/latest"_q
+		? u"https://github.com/dsgadgas12/GhoulGram/releases/latest"_q
 		: url);
 }
 
