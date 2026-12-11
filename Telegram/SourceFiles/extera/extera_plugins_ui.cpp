@@ -6258,7 +6258,7 @@ void ShowPluginsWindow(not_null<Window::SessionController*> controller) {
 				size.height());
 		}, enginePage->lifetime());
 
-		// Built-in Plugin Store (@exDesktopPlugins)
+		// GhoulGram Plugin Store (community feed: @exDesktopPlugins)
 		const auto storeNav = sideInner->add(
 			object_ptr<PwNavButton>(
 				sideInner,
@@ -6281,7 +6281,7 @@ void ShowPluginsWindow(not_null<Window::SessionController*> controller) {
 			40);
 		const auto storeTitle = Ui::CreateChild<Ui::FlatLabel>(
 			storeHeader,
-			rpl::single(u"Магазин плагинов (@exDesktopPlugins)"_q),
+			rpl::single(u"Магазин GhoulGram · @exDesktopPlugins"_q),
 			st::exdUpdateCardTitle);
 		storeTitle->setTextColorOverride(st::windowFg->c);
 		const auto storeRefreshBtn = Ui::CreateChild<PwIconButton>(
@@ -6290,7 +6290,7 @@ void ShowPluginsWindow(not_null<Window::SessionController*> controller) {
 			40);
 		const auto storeChannelBtn = Ui::CreateChild<PwPillButton>(
 			storeHeader,
-			rpl::single(u"Канал"_q),
+			rpl::single(u"Источник"_q),
 			&st::menuIconChannel,
 			false);
 		storeChannelBtn->setClickedCallback([=] {
@@ -6318,7 +6318,7 @@ void ShowPluginsWindow(not_null<Window::SessionController*> controller) {
 		const auto storeSearch = Ui::CreateChild<Ui::InputField>(
 			storeSearchWrap,
 			st::defaultMultiSelectSearchField,
-			rpl::single(u"Поиск плагинов в @exDesktopPlugins..."_q));
+			rpl::single(u"Поиск в каталоге @exDesktopPlugins..."_q));
 
 		const auto storeScroll = Ui::CreateChild<Ui::ScrollArea>(
 			storePage,
@@ -6424,7 +6424,7 @@ void ShowPluginsWindow(not_null<Window::SessionController*> controller) {
 				return;
 			}
 			const auto dirPath = QStandardPaths::writableLocation(
-				QStandardPaths::TempLocation) + u"/mawgram_store"_q;
+				QStandardPaths::TempLocation) + u"/ghoulgram_store"_q;
 			QDir().mkpath(dirPath);
 			const auto safeName = QFileInfo(item.filename).fileName();
 			const auto target = dirPath
