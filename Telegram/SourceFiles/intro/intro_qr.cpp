@@ -35,6 +35,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "styles/style_intro.h"
 
 #include <QtGui/QPainterPath>
+#include <QtSvg/QSvgRenderer>
 
 namespace Intro {
 namespace details {
@@ -584,7 +585,17 @@ QImage TelegramLogoImage() {
 		QImage::Format_ARGB32_Premultiplied);
 	result.fill(Qt::transparent);
 	result.setDevicePixelRatio(dpr);
-	static const auto logo = QImage(u":/gui/art/mawgram.png"_q);
+	static const auto logo = [] {
+		auto image = QImage(QSize(512, 512), QImage::Format_ARGB32_Premultiplied);
+		image.fill(Qt::transparent);
+		const auto renderer = QSvgRenderer(u":/gui/art/ghoulgram.svg"_q);
+		if (renderer.isValid()) {
+			auto p = QPainter(&image);
+			auto hq = PainterHighQualityEnabler(p);
+			renderer.render(&p, QRectF(0, 0, 512, 512));
+		}
+		return image;
+	}();
 	{
 		auto p = QPainter(&result);
 		auto hq = PainterHighQualityEnabler(p);
