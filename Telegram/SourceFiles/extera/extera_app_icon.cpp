@@ -277,7 +277,7 @@ void ApplyToShortcuts() {
 		for (const auto &folder : QStandardPaths::standardLocations(
 				location)) {
 			SetShortcutIcon(folder + u"/GhoulGram.lnk"_q, icon);
-			SetShortcutIcon(folder + u"/MawGram/GhoulGram.lnk"_q, icon);
+			SetShortcutIcon(folder + u"/GhoulGram/GhoulGram.lnk"_q, icon);
 		}
 	}
 	UpdatePinned(icon);
