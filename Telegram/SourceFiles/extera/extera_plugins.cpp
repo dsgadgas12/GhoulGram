@@ -3184,14 +3184,11 @@ std::optional<QString> UiHookText(
 
 namespace {
 
-[[nodiscard]] const QImage &BaseMawgramAvatarSource() {
+[[nodiscard]] const QImage &BaseGhoulGramAvatarSource() {
 	static const auto result = [] {
-		auto img = QImage(u":/gui/art/logo_256_no_margin.png"_q);
+		auto img = Extera::AppIcon::Current(256);
 		if (img.isNull()) {
 			img = QImage(u":/gui/art/logo_256.png"_q);
-		}
-		if (img.isNull()) {
-			img = Extera::AppIcon::Current(256);
 		}
 		if (!img.isNull() && (img.width() != 256 || img.height() != 256)) {
 			img = img.scaled(
@@ -3205,7 +3202,7 @@ namespace {
 	return result;
 }
 
-[[nodiscard]] QImage RenderTintedMawgramAvatar(float hueDeg, float sat) {
+[[nodiscard]] QImage RenderTintedGhoulGramAvatar(float hueDeg, float sat) {
 	const auto &src = BaseMawgramAvatarSource();
 	if (src.isNull()) {
 		return {};
@@ -3237,13 +3234,13 @@ namespace {
 }
 
 [[nodiscard]] QImage BuildAvatarFromSpec(const QString &spec) {
-	if (spec.startsWith(u"mawgram_hue:"_q)) {
-		const auto parts = spec.mid(12).split(':');
+	if (spec.startsWith(u"ghoulgram_hue:"_q) || spec.startsWith(u"mawgram_hue:"_q)) {
+		const auto parts = spec.mid(spec.startsWith(u"ghoulgram_hue:"_q) ? 14 : 12).split(':');
 		const auto hue = parts.isEmpty() ? 0.f : parts[0].toFloat();
 		const auto sat = (parts.size() > 1) ? parts[1].toFloat() : 0.72f;
 		return RenderTintedMawgramAvatar(hue, sat);
-	} else if (spec.startsWith(u"mawgram_color:"_q)) {
-		const auto color = QColor(spec.mid(14).trimmed());
+	} else if (spec.startsWith(u"ghoulgram_color:"_q) || spec.startsWith(u"mawgram_color:"_q)) {
+		const auto color = QColor(spec.mid(spec.startsWith(u"ghoulgram_color:"_q) ? 16 : 14).trimmed());
 		if (color.isValid()) {
 			const auto hue = std::max(0.f, float(color.hslHueF()) * 360.f);
 			const auto sat = std::clamp(float(color.hslSaturationF()), 0.55f, 0.95f);
