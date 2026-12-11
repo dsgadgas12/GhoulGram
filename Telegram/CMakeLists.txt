@@ -2949,12 +2949,12 @@ if (build_macstore)
     )
 else()
     if (CMAKE_GENERATOR STREQUAL Xcode)
-        set(bundle_identifier "com.tdesktop.Telegram$<$<CONFIG:Debug>:Debug>")
+        set(bundle_identifier "com.ghoulgram.desktop$<$<CONFIG:Debug>:Debug>")
     else()
-        set(bundle_identifier "com.tdesktop.Telegram")
+        set(bundle_identifier "com.ghoulgram.desktop")
     endif()
     set(bundle_entitlements "Telegram.entitlements")
-    set(output_name "MawGram")
+    set(output_name "GhoulGram")
 endif()
 
 if (CMAKE_GENERATOR STREQUAL Xcode)
@@ -3026,14 +3026,14 @@ else()
 endif()
 if (WIN32)
     target_link_libraries(Telegram PRIVATE Dnsapi)
-    # MawGram: bundle the embedded interpreter and tg-ws-proxy sources so the
+    # GhoulGram: bundle the embedded interpreter and tg-ws-proxy sources so the
     # built-in WebSocket proxy is actually available at runtime.
     # Use the real CPython interpreter, not a venv launcher (which needs pyvenv.cfg).
-    set(MAWGRAM_PYTHONW "$ENV{LOCALAPPDATA}/Programs/Python/Python312/pythonw.exe")
-    if (EXISTS "${MAWGRAM_PYTHONW}")
+    set(GHOULGRAM_PYTHONW "$ENV{LOCALAPPDATA}/Programs/Python/Python312/pythonw.exe")
+    if (EXISTS "${GHOULGRAM_PYTHONW}")
         add_custom_command(TARGET Telegram POST_BUILD
             COMMAND ${CMAKE_COMMAND} -E copy_if_different
-                "${MAWGRAM_PYTHONW}"
+                "${GHOULGRAM_PYTHONW}"
                 "$<TARGET_FILE_DIR:Telegram>/python/pythonw.exe"
         )
     endif()
@@ -3046,7 +3046,7 @@ if (WIN32)
             "$<TARGET_FILE_DIR:Telegram>/python/Lib/site-packages"
     )
 elseif (LINUX)
-    # MawGram: the bundled Python 3.11 runtime lives next to the binary.
+    # GhoulGram: the bundled Python 3.11 runtime lives next to the binary.
     # Do NOT pass "-Wl,-rpath,$ORIGIN/..." through target_link_options: the
     # build shell expands $ORIGIN to an empty string. BUILD_RPATH is escaped
     # correctly by CMake, and --enable-new-dtags makes it a DT_RUNPATH.
@@ -3061,7 +3061,7 @@ elseif (LINUX)
             "$<TARGET_FILE_DIR:Telegram>/python/tgws"
         COMMAND ${CMAKE_COMMAND} -E copy_if_different
             "${CMAKE_CURRENT_SOURCE_DIR}/Resources/art/logo_256.png"
-            "$<TARGET_FILE_DIR:Telegram>/MawGram.png"
+            "$<TARGET_FILE_DIR:Telegram>/GhoulGram.png"
     )
 endif()
 
