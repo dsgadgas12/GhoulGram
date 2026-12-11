@@ -203,11 +203,11 @@ private:
 	if (QFile::exists(appData + u"extera/extera_host.py"_q)) {
 		return appData;
 	}
-	const auto localShare = QDir::homePath() + u"/.local/share/MawGram/python/"_q;
+	const auto localShare = QDir::homePath() + u"/.local/share/GhoulGram/python/"_q;
 	if (QFile::exists(localShare + u"extera/extera_host.py"_q)) {
 		return localShare;
 	}
-	const auto systemShare = u"/usr/share/MawGram/python/"_q;
+	const auto systemShare = u"/usr/share/GhoulGram/python/"_q;
 	if (QFile::exists(systemShare + u"extera/extera_host.py"_q)) {
 		return systemShare;
 	}
@@ -956,7 +956,7 @@ PyObject *NativeSbxPush(PyObject *self, PyObject *args) {
 	}
 	const auto value = QString::fromUtf8(owner);
 	if (value.isEmpty()) {
-		PyErr_SetString(SandboxPermissionError, "MawGram sandbox: invalid owner");
+		PyErr_SetString(SandboxPermissionError, "GhoulGram sandbox: invalid owner");
 		return nullptr;
 	}
 	const auto token = SandboxToken();
@@ -1017,7 +1017,7 @@ PyObject *NativeSbxThreadEntry(PyObject *self, PyObject *args) {
 
 PyObject *SandboxGuardedCall(const char *event, PyObject *real, PyObject *args) {
 	if (!real) {
-		PyErr_SetString(SandboxPermissionError, "MawGram sandbox: not available");
+		PyErr_SetString(SandboxPermissionError, "GhoulGram sandbox: not available");
 		return nullptr;
 	}
 	if (SandboxDepth == 0) {
