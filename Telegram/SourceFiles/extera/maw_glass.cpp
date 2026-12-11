@@ -517,6 +517,7 @@ struct AccentPreset {
 
 [[nodiscard]] const std::vector<AccentPreset> &AccentPresets() {
 	static const auto list = std::vector<AccentPreset>{
+		{ u"Ghoul Crimson"_q, u"#B8475A"_q },
 		{ u"Expressive Violet"_q, u"#9B72F2"_q },
 		{ u"Warm Peach"_q, u"#E89B82"_q },
 		{ u"Berry Rose"_q, u"#D48C9E"_q },
@@ -594,7 +595,7 @@ int CornerRadius() {
 QColor AccentColor() {
 	const auto hex = Extera::String(u"maw_accent_color"_q);
 	const auto parsed = QColor(hex);
-	return parsed.isValid() ? parsed : QColor(166, 151, 156);
+	return parsed.isValid() ? parsed : QColor(184, 71, 90);
 }
 
 int AnimIntensity() {
