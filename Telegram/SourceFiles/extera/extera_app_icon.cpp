@@ -12,6 +12,7 @@
 #include <QtCore/QSettings>
 #include <QtCore/QStandardPaths>
 #include <QtGui/QPainterPath>
+#include <QtSvg/QSvgRenderer>
 
 #ifdef Q_OS_WIN
 #include <shlobj.h>
@@ -170,8 +171,17 @@ QString Title(const Variant &variant) {
 
 QImage Render(int size, const QString &id, bool square) {
 	if (id.isEmpty()) {
-		static const auto base = QImage(u":/gui/art/logo_256.png"_q)
-			.convertToFormat(QImage::Format_ARGB32_Premultiplied);
+		static const auto base = [] {
+			auto image = QImage(QSize(256, 256), QImage::Format_ARGB32_Premultiplied);
+			image.fill(Qt::transparent);
+			const auto renderer = QSvgRenderer(u":/gui/art/ghoulgram.svg"_q);
+			if (renderer.isValid()) {
+				auto p = QPainter(&image);
+				auto hq = PainterHighQualityEnabler(p);
+				renderer.render(&p, QRectF(0, 0, 256, 256));
+			}
+			return image;
+		}();
 		if (!base.isNull()) {
 			return base.scaled(
 				size,
