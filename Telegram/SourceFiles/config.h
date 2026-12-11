@@ -34,9 +34,9 @@ enum {
 
 inline const char *cGUIDStr() {
 #ifndef OS_MAC_STORE
-	static const char *gGuidStr = "{87A94AB0-E370-4cde-98D3-ACC110C5967D}";
+	static const char *gGuidStr = "{A6E4D1B8-7C2F-4A93-9D65-2F8C0B7E31A4}";
 #else // OS_MAC_STORE
-	static const char *gGuidStr = "{E51FB841-8C0B-4EF9-9E9E-5A0078567627}";
+	static const char *gGuidStr = "{B7F5E2C9-8D3A-4B04-AE76-3A9D1C8F42B5}";
 #endif // OS_MAC_STORE
 
 	return gGuidStr;
